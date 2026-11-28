@@ -26,42 +26,50 @@
     return image.currentSrc || image.src || '';
   }
 
-  function parseSrcsetCandidate(candidate) {
-    const parts = candidate.trim().split(/\s+/);
-    const url = parts[0] || '';
-    const descriptor = parts[1] || '1x';
+  function parseSrcsetDescriptor(descriptor) {
+    if (!descriptor) return { type: 'density', value: 1 };
 
-    if (!url) return null;
+    const value = Number(descriptor.slice(0, -1));
+    if (!Number.isFinite(value) || value <= 0) return null;
 
-    if (/^\d+w$/.test(descriptor)) {
-      return {
-        url,
-        type: 'width',
-        value: Number.parseInt(descriptor, 10)
-      };
+    if (/^\d+w$/.test(descriptor)) return { type: 'width', value };
+    if (/^(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?x$/.test(descriptor)) {
+      return { type: 'density', value };
     }
-
-    if (/^(\d+|\d*\.\d+)x$/.test(descriptor)) {
-      return {
-        url,
-        type: 'density',
-        value: Number.parseFloat(descriptor)
-      };
-    }
-
-    return {
-      url,
-      type: 'density',
-      value: 1
-    };
+    return null;
   }
 
-  function getBestSrcsetSource(srcset) {
-    const candidates = String(srcset || '')
-      .split(',')
-      .map(parseSrcsetCandidate)
-      .filter(Boolean);
+  function parseSrcset(srcset, baseURI) {
+    const candidates = [];
+    const urlToken = /[\t\n\f\r ,]*([^\t\n\f\r ,][^\t\n\f\r ]*)/y;
+    const descriptorText = /(?:[^,(]|\([^)]*\)?)*/y;
+    let match;
 
+    while ((match = urlToken.exec(srcset))) {
+      const url = match[1].replace(/,+$/, '');
+      let descriptor = '';
+
+      // A URL runs to the next ASCII space. Only trailing commas in the
+      // URL token, or a comma after the descriptors, end the candidate.
+      if (url === match[1]) {
+        descriptorText.lastIndex = urlToken.lastIndex;
+        descriptor = descriptorText.exec(srcset)[0].replace(/^[\t\n\f\r ]+|[\t\n\f\r ]+$/g, '');
+        urlToken.lastIndex = descriptorText.lastIndex;
+      }
+
+      const candidate = parseSrcsetDescriptor(descriptor);
+      if (!candidate) continue;
+
+      try {
+        candidates.push({ url: new URL(url, baseURI).href, ...candidate });
+      } catch {
+        // Skip invalid URLs so they cannot outrank a usable image.
+      }
+    }
+    return candidates;
+  }
+
+  function getBestSrcsetSource(candidates) {
     if (candidates.length === 0) return '';
 
     const widthCandidates = candidates.filter((candidate) => candidate.type === 'width');
@@ -73,11 +81,38 @@
   }
 
   function getBestImageSource(image) {
-    return getBestSrcsetSource(image.srcset) || getImageSource(image);
+    const current = getImageSource(image);
+    const fallback = parseSrcset(image.srcset, image.baseURI);
+    if (image.parentElement?.tagName !== 'PICTURE') {
+      return getBestSrcsetSource(fallback) || current;
+    }
+    if (!image.currentSrc) return current;
+
+    // The img src is an implicit 1x candidate unless srcset supplies a width
+    // or a 1x candidate. An eligible src can identify the fallback set.
+    const matchesFallback = fallback.some((candidate) => candidate.url === current) || (
+      image.src === current && fallback.every((candidate) => candidate.type === 'density' && candidate.value !== 1)
+    );
+    let activeSet = matchesFallback ? fallback : null;
+
+    for (let source = image.previousElementSibling; source; source = source.previousElementSibling) {
+      if (source.tagName !== 'SOURCE' || !source.srcset) continue;
+      if (source.media && !window.matchMedia(source.media).matches) continue;
+
+      const candidates = parseSrcset(source.srcset, source.baseURI);
+      if (!candidates.some((candidate) => candidate.url === current)) continue;
+
+      // Chrome has already chosen the displayed image. A shared URL does not
+      // reveal which of the matching sets supplied it.
+      if (activeSet) return current;
+      activeSet = candidates;
+    }
+
+    return (activeSet && getBestSrcsetSource(activeSet)) || current;
   }
 
-  function isLinkedImage(image) {
-    return typeof image.closest === 'function' && Boolean(image.closest('a[href]'));
+  function isInsideLink(element) {
+    return Boolean(element?.closest?.('a[href]'));
   }
 
   function isUsefulImage(target) {
@@ -178,8 +213,8 @@
   function updateOverlayTransform() {
     if (!overlayState) return;
 
-    overlayState.image.style.transform =
-      `translate(${overlayState.x}px, ${overlayState.y}px) scale(${overlayState.zoom})`;
+    const { image, x, y, zoom } = overlayState;
+    setImportantStyles(image, { transform: `translate(${x}px, ${y}px) scale(${zoom})` });
   }
 
   function onOverlayWheel(event) {
@@ -263,10 +298,12 @@
       return;
     }
 
+    if (isInsideLink(event.target)) return;
+
     const image = getActivationImage(event);
 
     if (!image) return;
-    if (isLinkedImage(image)) return;
+    if (isInsideLink(image)) return;
 
     event.preventDefault();
     event.stopPropagation();
@@ -278,9 +315,9 @@
   }
 
   function attachOverlayListeners() {
-    document.addEventListener('wheel', onOverlayWheel, { capture: true, passive: false });
+    window.addEventListener('wheel', onOverlayWheel, { capture: true, passive: false });
+    window.addEventListener('keydown', onKeyDown, true);
     document.addEventListener('click', onClick, true);
-    document.addEventListener('keydown', onKeyDown, true);
     document.addEventListener('pointerdown', onOverlayPointerDown, true);
     document.addEventListener('pointermove', onOverlayPointerMove, true);
     document.addEventListener('pointerup', stopOverlayDrag, true);
@@ -288,9 +325,9 @@
   }
 
   function detachOverlayListeners() {
-    document.removeEventListener('wheel', onOverlayWheel, { capture: true, passive: false });
+    window.removeEventListener('wheel', onOverlayWheel, true);
+    window.removeEventListener('keydown', onKeyDown, true);
     document.removeEventListener('click', onClick, true);
-    document.removeEventListener('keydown', onKeyDown, true);
     document.removeEventListener('pointerdown', onOverlayPointerDown, true);
     document.removeEventListener('pointermove', onOverlayPointerMove, true);
     document.removeEventListener('pointerup', stopOverlayDrag, true);
