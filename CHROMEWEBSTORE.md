@@ -1,6 +1,6 @@
 # Chrome Web Store Listing - Image Zoom
 
-> Last Updated: 2026-06-05
+> Last Updated: 2026-11-28
 
 ## Store Listing
 
@@ -20,7 +20,7 @@ Double-click a useful image that is not inside a link to open a full-page overla
 
 The extension ignores tiny images under 80px wide or 80px tall, which helps avoid icons, avatars, sprites, unloaded images, and tracking pixels.
 
-Image Zoom has no popup, no account, no analytics, and no server. It runs locally in your browser. When a page provides a larger `srcset` image, the overlay may use that existing page image URL so the zoomed view looks sharper. The website hosting the image may receive the normal image request.
+Image Zoom has no popup, no account, no analytics, and no server. It runs locally in your browser. When a page offers a larger version of the same crop, the overlay can use it for a sharper view. The website hosting the image may receive the normal image request.
 
 **Category**
 
@@ -117,6 +117,7 @@ https://liewcf.github.io/imagezoom/
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 0.1.5 | 2026-11-28 | Restores wheel zoom and Escape on affected pages, keeps links above photos clickable, loads image URLs with commas, preserves responsive image crops, and keeps page styles from blocking zoom and pan. | Draft |
 | 0.1.4 | 2026-09-22 | Performance fix: overlay event listeners now attach only while the overlay is open, so normal page scrolling keeps full browser optimization. | Draft |
 | 0.1.3 | 2026-06-05 | Better double-click activation on pages with photo interaction layers, including Facebook-style photo viewers. | Draft |
 | 0.1.2 | 2026-06-05 | Double-click overlay activation, no inline page zoom, and refreshed package copy. | Superseded |
@@ -129,12 +130,12 @@ https://liewcf.github.io/imagezoom/
 
 - The extension runs on `http://` and `https://` pages only.
 - It does not run on `chrome://` pages, Chrome Web Store pages, extension pages, or local file URLs.
-- It has no popup, settings page, storage, service worker, or custom site list in version `0.1.4`.
+- It has no popup, settings page, storage, service worker, or custom site list in version `0.1.5`.
 
 ### Submission Steps
 
 1. Run `scripts/package-extension.sh`.
-2. Upload `dist/image-zoom-v0.1.4.zip` in the Chrome Developer Dashboard.
+2. Upload `dist/image-zoom-v0.1.5.zip` in the Chrome Developer Dashboard.
 3. Fill in the Store Listing, Privacy, and Distribution tabs using this file.
 4. Add the hosted privacy policy URL: `https://liewcf.github.io/imagezoom/privacy/`.
 5. Add the owner publisher name, contact email, support URL or email, and homepage URL.

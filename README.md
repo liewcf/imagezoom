@@ -14,7 +14,7 @@ It has no popup, no account, no analytics, no storage, and no server. It runs as
 - Press Escape, double-click, or click the dark background to close the overlay.
 - Ignore tiny images under 80px wide or 80px tall.
 
-When an image has a larger `srcset` option, the overlay uses that larger image on demand.
+The overlay can use a larger `srcset` image on demand while keeping the crop shown on the page.
 
 ## Install For Local Testing
 
@@ -52,7 +52,7 @@ scripts/package-extension.sh
 This creates:
 
 ```text
-dist/image-zoom-v0.1.4.zip
+dist/image-zoom-v0.1.5.zip
 ```
 
 The ZIP contains only the extension runtime files:
@@ -96,11 +96,11 @@ node --test tests/public-surface.test.js
 python3 -m json.tool manifest.json
 sh -n scripts/package-extension.sh
 scripts/package-extension.sh
-unzip -t dist/image-zoom-v0.1.4.zip
+unzip -t dist/image-zoom-v0.1.5.zip
 ```
 
 ## Current Status
 
-Version `0.1.4` is prepared for Chrome Web Store submission.
+Version `0.1.5` is prepared for Chrome Web Store submission. It fixes wheel zoom, Escape, layered links, responsive image selection, and zoom and pan on pages with conflicting styles.
 
 Before submitting, regenerate the ZIP after source changes, load the extension through `chrome://extensions`, test it on one real image-heavy website, and fill in the owner publisher/contact fields in the Chrome Developer Dashboard.
