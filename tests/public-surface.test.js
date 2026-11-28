@@ -120,11 +120,11 @@ test('public copy describes double-click overlay activation', () => {
 test('GitHub Pages workflow deploys only the static site artifact', () => {
   const workflow = read('.github/workflows/pages.yml');
 
-  assert.match(workflow, /actions\/configure-pages@v5/);
-  assert.match(workflow, /actions\/upload-pages-artifact@v4/);
-  assert.match(workflow, /actions\/deploy-pages@v4/);
+  assert.match(workflow, /uses: actions\/configure-pages@v6$/m);
+  assert.match(workflow, /uses: actions\/upload-pages-artifact@v5$/m);
+  assert.match(workflow, /uses: actions\/deploy-pages@v5$/m);
   assert.match(workflow, /path: _site/);
-  assert.match(workflow, /FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true/);
+  assert.doesNotMatch(workflow, /FORCE_JAVASCRIPT_ACTIONS_TO_NODE24/);
 });
 
 test('local-only agent memory is ignored and MIT license is present', () => {
