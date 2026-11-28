@@ -6,6 +6,7 @@
   <title>Image Zoom</title>
   <meta name="description" content="Image Zoom is a small Chrome extension for zooming images on web pages.">
   <link rel="canonical" href="https://liewcf.github.io/imagezoom/">
+  <link rel="icon" href="icons/icon-48.png" type="image/png" sizes="48x48">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://liewcf.github.io/imagezoom/">
   <meta property="og:title" content="Image Zoom">
@@ -65,24 +66,35 @@
 
     header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      padding-block: 1rem;
+      gap: 0.25rem 0.75rem;
+      padding-block: 0.625rem;
+      border-bottom: 0.1rem solid var(--line);
     }
 
     nav ul {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.8rem;
+      gap: 0.25rem;
       padding: 0;
       margin: 0;
       list-style: none;
     }
 
+    nav a,
     .brand {
       display: inline-flex;
       align-items: center;
+      min-block-size: 2.75rem;
+    }
+
+    nav a {
+      padding-inline: 0.45rem;
+    }
+
+    .brand {
       gap: 0.55rem;
       color: var(--ink);
       font-weight: 700;
@@ -96,17 +108,19 @@
 
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(18rem, 1.1fr);
-      gap: clamp(1.5rem, 4vw, 3.5rem);
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(1.75rem, 4vw, 3.25rem);
       align-items: center;
-      min-height: 74vh;
-      padding-block: clamp(2rem, 6vw, 5rem);
+      max-inline-size: 38rem;
+      margin-inline: auto;
+      padding-block: clamp(2rem, 5vw, 4.5rem);
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(2.4rem, 7vw, 5.6rem);
-      line-height: 0.95;
+      font-size: clamp(2.35rem, 1.5rem + 3.45vw, 4.4rem);
+      line-height: 1.04;
+      overflow-wrap: break-word;
       text-wrap: balance;
     }
 
@@ -122,16 +136,17 @@
     }
 
     .lede {
-      max-width: 36rem;
-      margin-block: 1rem 1.5rem;
+      max-inline-size: 34ch;
+      margin-block: 1rem 1.4rem;
       color: var(--muted);
-      font-size: 1.2rem;
+      font-size: clamp(1.05rem, 0.98rem + 0.4vw, 1.2rem);
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      align-items: center;
+      gap: 0.5rem 0.875rem;
     }
 
     .button {
@@ -147,36 +162,68 @@
       text-decoration: none;
     }
 
-    .button.secondary {
-      background: transparent;
-      color: var(--green);
+    .button:hover {
+      background: #10563d;
     }
 
-    .screenshot {
+    .requirement,
+    .privacy-note,
+    .comparison figcaption {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .privacy-note {
+      margin-block-start: 0.75rem;
+    }
+
+    .comparison {
       margin: 0;
     }
 
-    .screenshot img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border: 0.1rem solid var(--line);
-      border-radius: 0.5rem;
-      background: var(--panel);
-      box-shadow: 0 1rem 2rem rgb(23 32 27 / 14%);
+    .comparison-panels {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(0.4rem, 1.5vw, 0.75rem);
     }
 
-    .screenshot figcaption {
-      margin-top: 0.6rem;
-      color: var(--muted);
-      font-size: 0.92rem;
+    .comparison-panel {
+      padding: clamp(0.4rem, 1.3vw, 0.625rem);
+      border: 1px solid var(--line);
+      border-radius: 0.8rem;
+      background: var(--panel);
+    }
+
+    .comparison-after {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--panel);
+      box-shadow: 0 0.8rem 1.5rem rgb(23 32 27 / 12%);
+    }
+
+    .comparison-panel p {
+      margin-block: 0.1rem 0.4rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .comparison-panel img {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      border-radius: 0.45rem;
+    }
+
+    .comparison figcaption {
+      margin-block-start: 0.6rem;
     }
 
     .sections {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(1.5rem, 4vw, 3rem);
-      padding-block: 2rem 4.5rem;
+      grid-template-columns: minmax(0, 1fr);
+      max-inline-size: 38rem;
+      margin-inline: auto;
+      padding-block: 1.5rem 3rem;
       border-top: 0.1rem solid var(--line);
     }
 
@@ -185,8 +232,9 @@
     }
 
     section + section {
-      padding-left: clamp(1rem, 3vw, 2rem);
-      border-left: 0.1rem solid var(--line);
+      margin-block-start: 1.4rem;
+      padding-block-start: 1.4rem;
+      border-top: 0.1rem solid var(--line);
     }
 
     section ul {
@@ -209,32 +257,27 @@
       font-size: 0.95rem;
     }
 
-    @media (max-width: 760px) {
-      header {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .hero,
+    @media (min-width: 51rem) {
       .sections {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        min-height: auto;
-      }
-
-      .sections {
-        gap: 0;
-        padding-block: 1.5rem 3rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(1.25rem, 3vw, 2.75rem);
+        max-inline-size: none;
+        padding-block: 2rem 3.5rem;
       }
 
       section + section {
-        margin-top: 1.4rem;
-        padding-top: 1.4rem;
-        padding-left: 0;
-        border-top: 0.1rem solid var(--line);
-        border-left: 0;
+        margin-block-start: 0;
+        padding-block-start: 0.2rem;
+        padding-inline-start: clamp(1rem, 2vw, 1.75rem);
+        border-top: 0;
+        border-inline-start: 0.1rem solid var(--line);
+      }
+    }
+
+    @media (min-width: 57rem) {
+      .hero {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        max-inline-size: none;
       }
     }
   </style>
@@ -256,16 +299,32 @@
   <main>
     <div class="hero">
       <div>
-        <h1>Image Zoom</h1>
-        <p class="lede">A small Chrome extension for zooming images on normal web pages. It has no popup, no account, no analytics, no storage, and no server.</p>
-        <div class="actions" aria-label="Project links">
-          <a class="button" href="https://chromewebstore.google.com/detail/lkegbkodpcgmeaphnkmfcbdmdbnnaini">Add to Chrome</a>
-          <a class="button secondary" href="privacy/">Privacy policy</a>
+        <h1>Double‑click to zoom.</h1>
+        <p class="lede">Open an unlinked image in a full-page viewer. Scroll to zoom and drag to pan.</p>
+        <div class="actions">
+          <a class="button" aria-describedby="chrome-requirement" href="https://chromewebstore.google.com/detail/lkegbkodpcgmeaphnkmfcbdmdbnnaini">Add to Chrome</a>
+          <span class="requirement" id="chrome-requirement">For desktop Chrome</span>
         </div>
+        <p class="privacy-note">No account or tracking.</p>
       </div>
-      <figure class="screenshot">
-        <img src="store-assets/screenshot-overlay-1280x800.png" width="1280" height="800" alt="Image Zoom showing a full-page zoom overlay on a test image." fetchpriority="high">
-        <figcaption>Double-click an unlinked image to open the overlay, then scroll to zoom and drag to pan.</figcaption>
+      <figure class="comparison">
+        <div class="comparison-panels">
+          <div class="comparison-panel">
+            <p>Before zoom</p>
+            <img src="images/monarch-before-288.webp"
+              srcset="images/monarch-before-288.webp 288w, images/monarch-before-576.webp 576w"
+              sizes="(min-width: 70rem) 17rem, (min-width: 57rem) 24vw, (min-width: 40rem) 18rem, calc(50vw - 2rem)"
+              width="576" height="384" alt="A monarch butterfly on a pink zinnia, surrounded by other flowers.">
+          </div>
+          <div class="comparison-panel comparison-after">
+            <p>After zoom</p>
+            <img src="images/monarch-after-288.webp"
+              srcset="images/monarch-after-288.webp 288w, images/monarch-after-576.webp 576w"
+              sizes="(min-width: 70rem) 17rem, (min-width: 57rem) 24vw, (min-width: 40rem) 18rem, calc(50vw - 2rem)"
+              width="576" height="384" alt="A close-up of the same monarch showing the scales and veins on its wings." fetchpriority="high">
+          </div>
+        </div>
+        <figcaption>Photo by <a href="https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_(20210717-FPAC-PJK-2022).jpg">Preston Keres, USDA</a></figcaption>
       </figure>
     </div>
 

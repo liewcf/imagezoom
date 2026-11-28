@@ -33,7 +33,7 @@ test('GitHub Pages site and privacy page are present', () => {
   const index = read('site/index.html');
   const privacy = read('site/privacy/index.html');
 
-  assert.match(index, /<h1>Image Zoom<\/h1>/);
+  assert.match(index, /<h1>Double‑click to zoom\.<\/h1>/);
   assert.match(index, /privacy\//);
   assert.match(index, /store-assets\/screenshot-overlay-1280x800\.png/);
   assert.match(privacy, /Image Zoom Privacy Policy/);
@@ -62,6 +62,22 @@ test('source site preview has the assets referenced by the homepage', () => {
     assert.ok(fs.existsSync(`site/${asset}`), `${asset} missing from site preview`);
     assert.deepEqual(fs.readFileSync(`site/${asset}`), fs.readFileSync(asset));
   }
+});
+
+test('homepage comparison loads local images and names the desktop install requirement', () => {
+  const index = read('site/index.html');
+  const comparison = index.match(/<figure class="comparison">([\s\S]*?)<\/figure>/);
+
+  assert.ok(comparison, 'photo comparison missing');
+  for (const view of ['before', 'after']) {
+    for (const width of [288, 576]) {
+      const asset = `images/monarch-${view}-${width}.webp`;
+      assert.ok(comparison[1].includes(`${asset} ${width}w`), `${asset} missing from srcset`);
+      assert.ok(fs.statSync(`site/${asset}`).size > 0, `${asset} is empty`);
+    }
+  }
+  assert.match(index, /aria-describedby="chrome-requirement"[^>]*>Add to Chrome<\/a>/);
+  assert.match(index, /id="chrome-requirement">For desktop Chrome<\/span>/);
 });
 
 test('homepage navigation and feature sections stay simple', () => {
