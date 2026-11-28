@@ -35,26 +35,33 @@ test('GitHub Pages site and privacy page are present', () => {
 
   assert.match(index, /<h1>Double‑click to zoom\.<\/h1>/);
   assert.match(index, /privacy\//);
-  assert.match(index, /store-assets\/screenshot-overlay-1280x800\.png/);
   assert.match(privacy, /Image Zoom Privacy Policy/);
   assert.match(privacy, /does not collect, store, sell, or share user data/);
 });
 
 test('homepage has social preview metadata for link sharing', () => {
   const index = read('site/index.html');
+  const previewPath = 'images/monarch-zoom-social.jpg';
+  const previewUrl = `https://liewcf.github.io/imagezoom/${previewPath}`;
+  const previewAlt = 'A monarch butterfly on a pink zinnia before zooming, with a close-up of its wings on the right.';
 
   assert.match(index, /<link rel="canonical" href="https:\/\/liewcf\.github\.io\/imagezoom\/">/);
   assert.match(index, /<meta property="og:type" content="website">/);
   assert.match(index, /<meta property="og:url" content="https:\/\/liewcf\.github\.io\/imagezoom\/">/);
   assert.match(index, /<meta property="og:title" content="Image Zoom">/);
   assert.match(index, /<meta property="og:description" content="Image Zoom is a small Chrome extension for zooming images on web pages\.">/);
-  assert.match(index, /<meta property="og:image" content="https:\/\/liewcf\.github\.io\/imagezoom\/store-assets\/screenshot-overlay-1280x800\.png">/);
-  assert.match(index, /<meta property="og:image:width" content="1280">/);
-  assert.match(index, /<meta property="og:image:height" content="800">/);
+  assert.ok(index.includes(`<meta property="og:image" content="${previewUrl}">`));
+  assert.match(index, /<meta property="og:image:type" content="image\/jpeg">/);
+  assert.match(index, /<meta property="og:image:width" content="1200">/);
+  assert.match(index, /<meta property="og:image:height" content="630">/);
+  assert.ok(index.includes(`<meta property="og:image:alt" content="${previewAlt}">`));
   assert.match(index, /<meta name="twitter:card" content="summary_large_image">/);
+  assert.ok(index.includes(`<meta name="twitter:image" content="${previewUrl}">`));
+  assert.ok(index.includes(`<meta name="twitter:image:alt" content="${previewAlt}">`));
+  assert.deepEqual(fs.readFileSync(`site/${previewPath}`).subarray(0, 3), Buffer.from([0xff, 0xd8, 0xff]));
 });
 
-test('source site preview has the assets referenced by the homepage', () => {
+test('site copies of the icon and store screenshot match the originals', () => {
   for (const asset of [
     'icons/icon-48.png',
     'store-assets/screenshot-overlay-1280x800.png',
