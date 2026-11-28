@@ -21,6 +21,14 @@ test('public README does not include a private local install path', () => {
   assert.match(readme, /Choose this project folder/);
 });
 
+test('README, homepage and store notes use the stable Chrome Web Store link', () => {
+  const storeUrl = 'https://chromewebstore.google.com/detail/lkegbkodpcgmeaphnkmfcbdmdbnnaini';
+
+  assert.ok(read('README.md').includes(`[Add Image Zoom to Chrome](${storeUrl})`));
+  assert.ok(read('site/index.html').includes(`href="${storeUrl}">Add to Chrome</a>`));
+  assert.ok(read('CHROMEWEBSTORE.md').includes(`[Public Chrome Web Store listing](${storeUrl})`));
+});
+
 test('GitHub Pages site and privacy page are present', () => {
   const index = read('site/index.html');
   const privacy = read('site/privacy/index.html');

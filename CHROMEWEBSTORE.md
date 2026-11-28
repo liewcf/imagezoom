@@ -89,6 +89,8 @@ https://liewcf.github.io/imagezoom/privacy/
 
 ## Distribution
 
+[Public Chrome Web Store listing](https://chromewebstore.google.com/detail/lkegbkodpcgmeaphnkmfcbdmdbnnaini)
+
 **Visibility**: Public
 
 **Regions**: All regions
@@ -117,9 +119,9 @@ https://liewcf.github.io/imagezoom/
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 0.1.5 | 2026-11-28 | Restores wheel zoom and Escape on affected pages, keeps links above photos clickable, loads image URLs with commas, preserves responsive image crops, and keeps page styles from blocking zoom and pan. | Draft |
+| 0.1.5 | 2026-11-28 | Restores wheel zoom and Escape on affected pages, keeps links above photos clickable, loads image URLs with commas, preserves responsive image crops, and keeps page styles from blocking zoom and pan. | In Review |
 | 0.1.4 | 2026-09-22 | Performance fix: overlay event listeners now attach only while the overlay is open, so normal page scrolling keeps full browser optimization. | Draft |
-| 0.1.3 | 2026-06-05 | Better double-click activation on pages with photo interaction layers, including Facebook-style photo viewers. | Draft |
+| 0.1.3 | 2026-06-05 | Better double-click activation on pages with photo interaction layers, including Facebook-style photo viewers. | Published |
 | 0.1.2 | 2026-06-05 | Double-click overlay activation, no inline page zoom, and refreshed package copy. | Superseded |
 | 0.1.1 | 2026-06-02 | Patch version bump, listing copy refresh, and linked-image click handling fix. | Superseded |
 | 0.1.0 | 2026-05-29 | Initial Chrome Web Store package with content-script image zoom, PNG icons, store assets, privacy policy text, and clean ZIP packaging. | Draft |

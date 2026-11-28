@@ -16,6 +16,10 @@ It has no popup, no account, no analytics, no storage, and no server. It runs as
 
 The overlay can use a larger `srcset` image on demand while keeping the crop shown on the page.
 
+## Install
+
+[Add Image Zoom to Chrome](https://chromewebstore.google.com/detail/lkegbkodpcgmeaphnkmfcbdmdbnnaini)
+
 ## Install For Local Testing
 
 1. Open `chrome://extensions`.
@@ -101,6 +105,6 @@ unzip -t dist/image-zoom-v0.1.5.zip
 
 ## Current Status
 
-Version `0.1.5` is prepared for Chrome Web Store submission. It fixes wheel zoom, Escape, layered links, responsive image selection, and zoom and pan on pages with conflicting styles.
+Source version `0.1.5` fixes wheel zoom, Escape, layered links, responsive image selection, and zoom and pan on pages with conflicting styles.
 
 Before submitting, regenerate the ZIP after source changes, load the extension through `chrome://extensions`, test it on one real image-heavy website, and fill in the owner publisher/contact fields in the Chrome Developer Dashboard.
