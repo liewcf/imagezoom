@@ -4,7 +4,7 @@ Image Zoom is a small Chrome extension for zooming images on web pages.
 
 It has no popup, no account, no analytics, no storage, and no server. It runs as a simple Manifest V3 content script on normal `http://` and `https://` pages.
 
-![Image Zoom overlay screenshot](store-assets/screenshot-overlay-1280x800.png)
+![A monarch butterfly on a pink zinnia before zooming, with a close-up of its wings on the right.](site/images/monarch-zoom-social.jpg)
 
 ## What It Does
 

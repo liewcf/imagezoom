@@ -1,6 +1,6 @@
 # Chrome Web Store Listing - Image Zoom
 
-> Last Updated: 2026-11-28
+> Last Updated: 2026-11-29
 
 ## Store Listing
 
@@ -39,12 +39,12 @@ English
 | Asset | Dimensions | Status | Filename |
 |-------|------------|--------|----------|
 | Store icon | 128x128 PNG | Ready | `icons/icon-128.png` |
-| Screenshot 1 | 1280x800 PNG | Ready | `store-assets/screenshot-overlay-1280x800.png` |
+| Screenshot 1 | 1280x800 PNG | Ready to upload | `store-assets/screenshot-monarch-1280x800.png` |
 | Small promo tile | 440x280 PNG | Ready | `store-assets/small-promo-tile-440x280.png` |
 
 ### Screenshot Notes
 
-Use `store-assets/screenshot-overlay-1280x800.png` as the first screenshot. It should show the zoom overlay open on the manual test page, because that is the main user-visible feature.
+Use `store-assets/screenshot-monarch-1280x800.png` as the first screenshot. It reuses the before-and-after comparison from `site/images/monarch-zoom-social.jpg`, including the photo credit to Preston Keres, USDA. The store version uses a taller canvas to meet the listing dimensions.
 
 ## Permissions Justification
 
