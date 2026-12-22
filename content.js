@@ -115,9 +115,13 @@
     return Boolean(element?.closest?.('a[href]'));
   }
 
+  function isCssVisible(element) {
+    return element.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) !== false;
+  }
+
   function isUsefulImage(target) {
     if (!(target instanceof HTMLImageElement)) return false;
-    if (!getImageSource(target)) return false;
+    if (!getImageSource(target) || !isCssVisible(target)) return false;
 
     const rect = target.getBoundingClientRect();
     const renderedWidth = rect.width;
@@ -133,17 +137,27 @@
     );
   }
 
-  function getImageUnderPointer(event) {
-    if (typeof document.elementsFromPoint !== 'function') return null;
+  function isTransparentLayer(element) {
+    if (!isCssVisible(element)) return true;
+    // These elements can paint content even with a transparent CSS background.
+    if (['canvas', 'svg', 'video', 'iframe', 'object', 'embed'].includes(element.localName)) return false;
 
-    return document.elementsFromPoint(event.clientX, event.clientY)
-      .find(isUsefulImage) || null;
+    const { backgroundColor, backgroundImage } = window.getComputedStyle(element);
+    // Chrome serializes zero alpha as rgba(..., 0) or a modern color with / 0.
+    return backgroundImage === 'none' && /^rgba\(.+, 0\)$| \/ 0\)$/.test(backgroundColor);
   }
 
   function getActivationImage(event) {
-    if (isUsefulImage(event.target)) return event.target;
+    if (event.target instanceof HTMLImageElement) return event.target;
+    if (typeof document.elementsFromPoint !== 'function') return null;
 
-    return getImageUnderPointer(event);
+    const stack = document.elementsFromPoint(event.clientX, event.clientY);
+    const imageIndex = stack.findIndex((element) => element instanceof HTMLImageElement);
+    if (imageIndex < 0) return null;
+
+    // Photo viewers can put transparent controls over an image. Don't look
+    // through a painted page section or past the first image in the stack.
+    return stack.slice(0, imageIndex).every(isTransparentLayer) ? stack[imageIndex] : null;
   }
 
   function openOverlay(image) {
@@ -302,8 +316,7 @@
 
     const image = getActivationImage(event);
 
-    if (!image) return;
-    if (isInsideLink(image)) return;
+    if (!isUsefulImage(image) || isInsideLink(image)) return;
 
     event.preventDefault();
     event.stopPropagation();

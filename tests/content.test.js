@@ -21,6 +21,7 @@ class FakeStyle {
 class FakeElement {
   constructor(tagName = 'div') {
     this.tagName = tagName.toUpperCase();
+    this.localName = tagName.toLowerCase();
     this.children = [];
     this.parentNode = null;
     this.baseURI = 'https://example.test/';
@@ -69,6 +70,12 @@ class FakeElement {
   contains(node) {
     if (node === this) return true;
     return this.children.some((child) => child.contains(node));
+  }
+
+  checkVisibility({ opacityProperty, visibilityProperty } = {}) {
+    if (opacityProperty && this.style.opacity === '0') return false;
+    if (visibilityProperty && this.style.visibility === 'hidden') return false;
+    return true;
   }
 
   closest(selector) {
@@ -171,6 +178,11 @@ function loadContentScript() {
   const document = new FakeDocument();
   const window = new FakeEventTarget();
   window.matchMedia = (media) => ({ matches: media !== 'not all' });
+  window.getComputedStyle = (element) => ({
+    backgroundColor: 'rgba(0, 0, 0, 0)',
+    backgroundImage: 'none',
+    ...element.style
+  });
   const code = fs.readFileSync(path.join(__dirname, '..', 'content.js'), 'utf8');
   const context = vm.createContext({
     document,
@@ -293,20 +305,73 @@ test('double click opens overlay and background click closes it', () => {
   assert.equal(document.documentElement.children.length, 0);
 });
 
-test('double click over a page interaction layer opens the useful image under the pointer', () => {
+for (const [name, style] of [
+  ['transparent', { backgroundColor: 'rgba(255, 255, 255, 0)' }],
+  ['zero-opacity', { backgroundColor: 'rgb(255, 255, 255)', opacity: '0' }]
+]) {
+  test(`double click over a ${name} interaction layer opens the visible image`, () => {
+    const { document } = loadContentScript();
+    const layer = new FakeElement();
+    Object.assign(layer.style, style);
+    const image = new FakeImage();
+
+    document.elementsAtPoint = [layer, image];
+
+    const openEvent = document.dispatch('dblclick', makeEvent({ target: layer }));
+    const overlay = document.documentElement.children[0];
+
+    assert.equal(openEvent.defaultPrevented, true);
+    assert.equal(openEvent.propagationStopped, true);
+    assert.equal(overlay.classList.contains('iz-overlay'), true);
+    assert.equal(overlay.children[0].src, image.src);
+  });
+}
+
+for (const [name, tag, style] of [
+  ['a solid section', 'section', { backgroundColor: 'rgb(141, 10, 0)' }],
+  ['a CSS background image', 'div', { backgroundImage: 'url("pattern.jpg")' }],
+  ['a canvas', 'canvas'],
+  ['an SVG', 'svg'],
+  ['a video', 'video']
+]) {
+  test(`double click on empty space over ${name} leaves the hidden photo alone`, () => {
+    const { document } = loadContentScript();
+    const target = new FakeElement();
+    const cover = new FakeElement(tag);
+    Object.assign(cover.style, style);
+    document.elementsAtPoint = [target, cover, new FakeImage()];
+
+    const event = document.dispatch('dblclick', makeEvent({ target }));
+
+    assert.equal(document.documentElement.children.length, 0);
+    assert.equal(event.defaultPrevented, false);
+    assert.equal(event.propagationStopped, false);
+  });
+}
+
+test('double click on a small image does not pick a larger image behind it', () => {
   const { document } = loadContentScript();
-  const layer = new FakeElement('div');
-  const image = new FakeImage({ width: 200, height: 150 });
+  const icon = new FakeImage({ width: 48, height: 48 });
+  document.elementsAtPoint = [icon, new FakeImage()];
 
-  document.elementsAtPoint = [layer, image];
+  const event = document.dispatch('dblclick', makeEvent({ target: icon }));
 
-  const openEvent = document.dispatch('dblclick', makeEvent({ target: layer }));
-  const overlay = document.documentElement.children[0];
+  assert.equal(document.documentElement.children.length, 0);
+  assert.equal(event.defaultPrevented, false);
+  assert.equal(event.propagationStopped, false);
+});
 
-  assert.equal(openEvent.defaultPrevented, true);
-  assert.equal(openEvent.propagationStopped, true);
-  assert.equal(overlay.classList.contains('iz-overlay'), true);
-  assert.equal(overlay.children[0].src, image.src);
+test('double click ignores an image hidden by zero opacity', () => {
+  const { document } = loadContentScript();
+  const image = new FakeImage();
+  image.style.opacity = '0';
+  document.elementsAtPoint = [image];
+
+  const event = document.dispatch('dblclick', makeEvent({ target: image }));
+
+  assert.equal(document.documentElement.children.length, 0);
+  assert.equal(event.defaultPrevented, false);
+  assert.equal(event.propagationStopped, false);
 });
 
 test('double clicking overlay closes it', () => {
