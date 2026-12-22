@@ -96,6 +96,26 @@ test('homepage navigation and feature sections stay simple', () => {
   assert.doesNotMatch(index, /section\s*{[^}]*background:\s*var\(--panel\)/s);
 });
 
+test('homepage links to recent changes with the current version first', () => {
+  const index = read('site/index.html');
+  const { version } = JSON.parse(read('manifest.json'));
+  const changelog = index.match(/<section id="changelog"[^>]*>([\s\S]*?)<\/section>/);
+
+  assert.ok(changelog, 'homepage changelog missing');
+  const nav = index.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/);
+  assert.match(nav[1], /href="#changelog">Changelog<\/a>/);
+  const entries = changelog[1].split('<dt>').slice(1);
+  assert.ok(entries.length >= 3, 'show at least three updates');
+  assert.equal(entries[0].split(' ')[0], version);
+  const dates = entries.map(entry => {
+    assert.match(entry, /<dd>\s*\S[\s\S]*?<\/dd>/, 'each version needs a summary');
+    const date = entry.match(/<time datetime="(\d{4}-\d{2}-\d{2})">/);
+    assert.ok(date, 'each version needs a date');
+    return date[1];
+  });
+  assert.deepEqual(dates, [...dates].sort().reverse(), 'newest changes first');
+});
+
 test('public copy describes double-click overlay activation', () => {
   const readme = read('README.md');
   const index = read('site/index.html');
