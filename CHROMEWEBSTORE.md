@@ -145,7 +145,7 @@ https://liewcf.github.io/imagezoom/
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
-| 0.2.0 | 2026-12-22 | New title, summary, description, promo tile, five screenshots and a bundled first-install demo. No new permissions. | Local draft |
+| 0.2.0 | 2026-12-22 | New title, summary, description, promo tile, five screenshots and a bundled first-install demo. If a larger image fails to load, the viewer uses the photo shown on the page. No new permissions. | Local draft |
 | 0.1.6 | 2026-12-22 | Fixes a bug that opened hidden background images when you double-clicked empty space. | Published on 2026-12-22 |
 | 0.1.5 | 2026-11-28 | Restores wheel zoom and Escape on affected pages, keeps links above photos clickable, loads image URLs with commas, preserves responsive image crops, and keeps page styles from blocking zoom and pan. | Published on 2026-11-29 |
 | 0.1.4 | 2026-09-22 | Performance fix: overlay event listeners now attach only while the overlay is open, so normal page scrolling keeps full browser optimization. | Draft |

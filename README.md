@@ -112,4 +112,4 @@ unzip -t dist/image-zoom-v0.2.0.zip
 
 ## Current Status
 
-Version `0.2.0` is a preview on GitHub. It adds a first-install demo and includes a draft store listing. Page access, permissions and the zoom controls are unchanged from `0.1.6`.
+Version `0.2.0` is a preview on GitHub. It adds a first-install demo and includes a draft store listing. If a larger image fails to load, the viewer falls back to the image you double-clicked. Page access, permissions and the zoom controls are unchanged from `0.1.6`.

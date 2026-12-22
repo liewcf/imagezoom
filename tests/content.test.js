@@ -18,8 +18,9 @@ class FakeStyle {
   }
 }
 
-class FakeElement {
+class FakeElement extends EventTarget {
   constructor(tagName = 'div') {
+    super();
     this.tagName = tagName.toUpperCase();
     this.localName = tagName.toLowerCase();
     this.children = [];
@@ -472,6 +473,75 @@ test('double click opens overlay with largest width candidate from srcset', () =
   const overlayImage = overlay.children[0];
 
   assert.equal(overlayImage.src, 'https://example.test/large.jpg');
+});
+
+test('a failed srcset upgrade restores the visible photo and keeps the zoom level', () => {
+  const { document, window } = loadContentScript();
+  const image = new FakeImage();
+  image.srcset = 'image.jpg 400w, large.jpg 1600w';
+
+  document.dispatch('dblclick', makeEvent({ target: image }));
+  const overlayImage = document.documentElement.children[0].children[0];
+  assert.equal(overlayImage.src, 'https://example.test/large.jpg');
+  window.dispatch('wheel', makeEvent({ target: overlayImage, deltaY: -100 }));
+  overlayImage.dispatchEvent(new Event('error'));
+
+  assert.equal(overlayImage.src, 'https://example.test/image.jpg');
+  assert.equal(overlayImage.style.transform, 'translate(0px, 0px) scale(1.25)');
+  assert.equal(document.documentElement.children[0].children[0], overlayImage);
+  assert.equal(image.srcset, 'image.jpg 400w, large.jpg 1600w');
+
+  overlayImage.dispatchEvent(new Event('error'));
+  assert.equal(document.documentElement.children.length, 0);
+  assert.equal(window.listeners.get('wheel').length, 0);
+});
+
+test('a failed picture upgrade uses the crop visible at double-click', () => {
+  const { document } = loadContentScript();
+  const picture = new FakeElement('picture');
+  const image = new FakeImage({ source: 'https://example.test/default.jpg' });
+  image.currentSrc = 'https://example.test/crop.jpg';
+  const source = new FakeElement('source');
+  source.srcset = 'crop.jpg 1x, large-crop.jpg 2x';
+  picture.append(source, image);
+
+  document.dispatch('dblclick', makeEvent({ target: image }));
+  const overlayImage = document.documentElement.children[0].children[0];
+  assert.equal(overlayImage.src, 'https://example.test/large-crop.jpg');
+  image.currentSrc = 'https://example.test/next.jpg';
+  overlayImage.dispatchEvent(new Event('error'));
+
+  assert.equal(overlayImage.src, 'https://example.test/crop.jpg');
+  assert.equal(image.currentSrc, 'https://example.test/next.jpg');
+});
+
+test('a failed image with no alternate source closes the viewer without retrying', () => {
+  const { document } = loadContentScript();
+  const image = new FakeImage();
+  document.dispatch('dblclick', makeEvent({ target: image }));
+  const overlayImage = document.documentElement.children[0].children[0];
+
+  overlayImage.dispatchEvent(new Event('error'));
+
+  assert.equal(document.documentElement.children.length, 0);
+});
+
+test('a late image error cannot retry a closed viewer or dismiss a new one', () => {
+  const { document, window } = loadContentScript();
+  const image = new FakeImage();
+  image.srcset = 'image.jpg 1x, large.jpg 2x';
+  document.dispatch('dblclick', makeEvent({ target: image }));
+  const closedImage = document.documentElement.children[0].children[0];
+  window.dispatch('keydown', makeEvent({ key: 'Escape' }));
+  const next = new FakeImage({ source: 'https://example.test/next.jpg' });
+  document.dispatch('dblclick', makeEvent({ target: next }));
+  const nextImage = document.documentElement.children[0].children[0];
+
+  closedImage.dispatchEvent(new Event('error'));
+
+  assert.equal(closedImage.src, 'https://example.test/large.jpg');
+  assert.equal(document.documentElement.children[0].children[0], nextImage);
+  assert.equal(nextImage.src, 'https://example.test/next.jpg');
 });
 
 for (const [name, srcset, expected] of [

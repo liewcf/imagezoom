@@ -80,8 +80,7 @@
     }).url;
   }
 
-  function getBestImageSource(image) {
-    const current = getImageSource(image);
+  function getBestImageSource(image, current) {
     const fallback = parseSrcset(image.srcset, image.baseURI);
     if (image.parentElement?.tagName !== 'PICTURE') {
       return getBestSrcsetSource(fallback) || current;
@@ -161,14 +160,26 @@
   }
 
   function openOverlay(image) {
-    const source = getBestImageSource(image);
-    if (!source || overlayState) return;
+    const current = getImageSource(image);
+    if (!current || overlayState) return;
 
+    const source = getBestImageSource(image, current);
     const overlay = document.createElement('div');
     const overlayImage = document.createElement('img');
 
     overlay.className = 'iz-overlay';
     overlayImage.className = 'iz-overlay-image';
+    // A larger candidate can fail to load or decode. Retry the original crop once.
+    let canRetryOriginal = source !== current;
+    overlayImage.addEventListener('error', () => {
+      if (overlayState?.image !== overlayImage) return;
+      if (!canRetryOriginal) {
+        closeOverlay();
+        return;
+      }
+      canRetryOriginal = false;
+      overlayImage.src = current;
+    });
     overlayImage.src = source;
     overlayImage.alt = image.alt || '';
     overlayImage.decoding = 'async';
