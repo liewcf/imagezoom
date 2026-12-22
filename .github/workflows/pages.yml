@@ -32,8 +32,7 @@ jobs:
         run: |
           mkdir -p _site
           cp -R site/. _site/
-          cp -R icons _site/icons
-          cp -R store-assets _site/store-assets
+          cp -R icons store-assets _site/
           touch _site/.nojekyll
 
       - name: Upload Pages artifact

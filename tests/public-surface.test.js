@@ -39,6 +39,16 @@ test('GitHub Pages site and privacy page are present', () => {
   assert.match(privacy, /does not collect, store, sell, or share user data/);
 });
 
+test('both public pages resolve the same favicon under the project path', () => {
+  const base = 'https://liewcf.github.io/imagezoom/';
+  for (const page of ['', 'privacy/']) {
+    const html = read(`site/${page}index.html`);
+    const icon = html.match(/<link rel="icon" href="([^"]+)"/);
+    assert.ok(icon, `missing favicon on ${base}${page}`);
+    assert.equal(new URL(icon[1], base + page).href, base + 'icons/icon-48.png');
+  }
+});
+
 test('homepage has social preview metadata for link sharing', () => {
   const index = read('site/index.html');
   const previewPath = 'images/monarch-zoom-social.jpg';
@@ -165,6 +175,12 @@ test('GitHub Pages workflow deploys only the static site artifact', () => {
   assert.match(workflow, /uses: actions\/deploy-pages@v5$/m);
   assert.match(workflow, /path: _site/);
   assert.doesNotMatch(workflow, /FORCE_JAVASCRIPT_ACTIONS_TO_NODE24/);
+});
+
+test('Pages copies shared asset folders into the site root', () => {
+  const workflow = read('.github/workflows/pages.yml');
+  assert.match(workflow, /^ +cp -R icons store-assets _site\/$/m);
+  assert.doesNotMatch(workflow, /cp -R (icons|store-assets) _site\/\1\/?$/m);
 });
 
 test('local-only agent memory is ignored and MIT license is present', () => {
