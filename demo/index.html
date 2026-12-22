@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try Image Zoom</title>
+  <link rel="icon" href="../icons/icon-48.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../content.js" defer></script>
+  <style>
+    :root {
+      font: 100%/1.45 system-ui, sans-serif;
+      color: #17201b;
+      background: #f6f3ec;
+      --green: #176b4d;
+      --rule: 1px solid #c8c9bd;
+    }
+    body {
+      width: min(92%, 76rem);
+      margin: auto;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: .5em;
+      border-bottom: var(--rule);
+      padding: 1rem 0;
+      font-size: clamp(1.25rem, 2.5vw, 2rem);
+      font-weight: 760;
+      letter-spacing: -.04em;
+    }
+    header img { width: 1.8em; height: auto; }
+    main {
+      display: grid;
+      grid-template-columns: 37fr 60fr;
+      gap: 3%;
+      align-items: center;
+      padding-block: clamp(1.5rem, 5vh, 4rem);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.25rem, 5.05vw, 4.1rem);
+      line-height: 1.04;
+      letter-spacing: -.04em;
+      font-weight: 780;
+      text-wrap: balance;
+    }
+    ul {
+      display: grid;
+      gap: .95em;
+      margin: 1.6em 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: clamp(1.125rem, 2.05vw, 1.7rem);
+      font-weight: 500;
+      letter-spacing: -.025em;
+    }
+    li { display: flex; align-items: center; gap: 1em; }
+    svg, kbd { width: 2.35em; color: var(--green); }
+    svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.25;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    kbd {
+      box-sizing: border-box;
+      font: inherit;
+      border: .1em solid;
+      border-radius: .28em;
+      text-align: center;
+      line-height: 1.4;
+    }
+    kbd span { font-size: .8em; font-weight: 680; }
+    figure { margin: 0; }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 1rem;
+      cursor: zoom-in;
+    }
+    figcaption { margin-top: .5rem; color: #526057; font-size: .9rem; }
+    footer { border-top: var(--rule); padding: 1.2rem 0; font-size: 1.075rem; }
+    @media (max-width: 48rem) {
+      body { max-width: 35rem; }
+      main { grid-template-columns: 1fr; align-content: center; gap: 1.25rem; padding-block: 1.25rem; }
+      section { display: contents; }
+      h1 { font-size: clamp(2rem, 8vw, 3rem); }
+      ul { order: 1; margin: 0; gap: .6em; }
+      footer { padding-block: .85rem; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header><img src="../icons/icon-128.png" alt="" width="128" height="128">Image Zoom</header>
+  <main>
+    <section>
+      <h1>Double-click the butterfly.</h1>
+      <ul>
+        <li>
+          <svg viewBox="0 0 48 36" aria-hidden="true">
+            <rect x="3" y="2" width="21" height="32" rx="10.5"/>
+            <path d="M13.5 2v5"/><rect x="11.5" y="7" width="4" height="8" rx="2"/>
+            <path d="M38 4v10m-5-5 5-5 5 5m-5 13v10m-5-5 5 5 5-5"/>
+          </svg>
+          Scroll to zoom
+        </li>
+        <li>
+          <svg viewBox="0 0 48 36" aria-hidden="true">
+            <rect x="3" y="2" width="21" height="32" rx="10.5"/>
+            <path d="M13.5 2v12M3 14h21M38 7v22m-3-19 3-3 3 3m-6 16 3 3 3-3m-12-8h18m-15-3-3 3 3 3m12-6 3 3-3 3"/>
+          </svg>
+          Drag to pan
+        </li>
+        <li><kbd aria-hidden="true"><span>Esc</span></kbd> Press Esc to close</li>
+      </ul>
+    </section>
+    <figure>
+      <img src="monarch.webp" alt="A monarch butterfly on a pink zinnia" width="1920" height="1280" draggable="false">
+      <figcaption>Photo by Preston Keres, USDA</figcaption>
+    </figure>
+  </main>
+  <footer>On other sites, try a photo that isn’t a link. Refresh any tabs you had open before installing.</footer>
+</body>
+</html>

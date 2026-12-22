@@ -1,34 +1,52 @@
 # Chrome Web Store Listing - Image Zoom
 
-> Last Updated: 2026-12-22
+> Local draft for 0.2.0 · 22 December 2026 · Not submitted or published.
+> The public version is 0.1.6. Keep the existing extension ID and verified publisher.
 
 ## Store Listing
 
 **Extension Name**
 
-Image Zoom
+Image Zoom – Double-Click to Enlarge
 
 **Short Description**
 
-Zoom images in a full-page overlay after double-clicking them.
+Zoom unlinked photos, screenshots and diagrams up to 8× without enlarging the whole page. No hover popups or tracking.
 
 **Detailed Description**
 
-Image Zoom lets you zoom images on normal web pages without opening a new tab.
+```text
+Double-click an image to see it up close. The rest of the page stays the same size.
 
-Double-click a useful image that is not inside a link to open a full-page overlay. Linked images keep their normal page link click. In the overlay, scroll to zoom, drag to pan, press Escape to close, double-click to close, or click the dark background to close.
+Read small text in a screenshot, follow a diagram or take a closer look at a photo without opening a new tab. Nothing pops up when you move your mouse over an image.
 
-Image Zoom skips hidden images and images under 80px wide or 80px tall. You can still zoom photos through transparent viewer controls.
+How to use Image Zoom
 
-Image Zoom has no popup, no account, no analytics, and no server. It runs locally in your browser. When a page offers a larger version of the same crop, the overlay can use it for a sharper view. The website hosting the image may receive the normal image request.
+1. Double-click an image that isn’t a link.
+2. Scroll to zoom in or out, up to 8×.
+3. Drag to move around the image.
+4. Press Esc to return to the page. You can also double-click again or click the dark background.
+
+When you first install Image Zoom, a demo opens in a new tab. Double-click the butterfly to try it. Refresh any tabs you had open before installing.
+
+Which images work?
+
+Image Zoom works on regular web pages. Linked images still take you to their destination. Image Zoom skips hidden images and images less than 80 pixels wide or tall. It doesn’t run on the Chrome Web Store or Chrome settings pages.
+
+Your privacy
+
+Image Zoom is free and open source. No account, ads or tracking.
+
+It needs access to web pages to detect double-clicks and display the image. It runs in your browser and sends no data to the developer. If a site offers a larger copy of an image, your browser may load it from the site for a sharper view.
+```
 
 **Category**
 
-Photos
+Tools
 
 **Single Purpose**
 
-Let users open a full-page zoom overlay for useful images on http and https web pages.
+Let people enlarge and pan an image on a web page without changing the page zoom.
 
 **Primary Language**
 
@@ -39,12 +57,18 @@ English
 | Asset | Dimensions | Status | Filename |
 |-------|------------|--------|----------|
 | Store icon | 128x128 PNG | Ready | `icons/icon-128.png` |
-| Screenshot 1 | 1280x800 PNG | Ready to upload | `store-assets/screenshot-monarch-1280x800.png` |
-| Small promo tile | 440x280 PNG | Ready | `store-assets/small-promo-tile-440x280.png` |
+| Small promo tile | 440x280 PNG | Local draft | `store-assets/listing/promo-440x280.png` |
+| 1. Double-click to zoom | 1280x800 PNG | Local draft | `store-assets/listing/01-double-click.png` |
+| 2. Read the small print | 1280x800 PNG | Local draft | `store-assets/listing/02-small-print.png` |
+| 3. Zoom up to 8× | 1280x800 PNG | Local draft | `store-assets/listing/03-details.png` |
+| 4. Drag to pan | 1280x800 PNG | Local draft | `store-assets/listing/04-pan.png` |
+| 5. No hover popups | 1280x800 PNG | Local draft | `store-assets/listing/05-browse.png` |
 
 ### Screenshot Notes
 
-Use `store-assets/screenshot-monarch-1280x800.png` as the first screenshot. It reuses the before-and-after comparison from `site/images/monarch-zoom-social.jpg`, including the photo credit to Preston Keres, USDA. The store version uses a taller canvas to meet the listing dimensions.
+Use only the six PNGs in `store-assets/listing/` for this draft. The files in the parent folder are earlier designs. The numbered files give the intended gallery order.
+
+The [monarch butterfly photo](https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_(20210717-FPAC-PJK-2022).jpg) is by Preston Keres, USDA, public domain. The timetable is sample content. The kingfisher and Penang street illustration were created with Image Gen for the examples. The gallery uses local Chrome captures with editorial captions, arrows, a crop guide and a pointer. Only the butterfly photo is bundled with the demo.
 
 ## Permissions Justification
 
@@ -54,6 +78,8 @@ Use `store-assets/screenshot-monarch-1280x800.png` as the first screenshot. It r
 | `https://*/*` | content script match | Image Zoom needs to run on normal https pages so it can detect double-clicks on useful image elements and provide overlay zoom. |
 
 The extension requests no Chrome API permissions and no `host_permissions`.
+
+The service worker listens for installation. It opens the bundled `demo/index.html` in one new tab only for a fresh install. It needs no `tabs` permission. Updates and browser restarts do not open a demo. The demo runs the same local zoom script as a web page and requires no network access.
 
 ## Privacy & Data Use
 
@@ -101,11 +127,11 @@ https://liewcf.github.io/imagezoom/privacy/
 
 **Publisher Name**
 
-Owner input needed before submission.
+Retain the existing verified publisher at https://liewcf.org/.
 
 **Contact Email**
 
-Owner input needed before submission.
+Retain the current verified contact.
 
 **Support URL / Email**
 
@@ -119,6 +145,7 @@ https://liewcf.github.io/imagezoom/
 
 | Version | Date | Changes | Status |
 |---------|------|---------|--------|
+| 0.2.0 | 2026-12-22 | New title, summary, description, promo tile, five screenshots and a bundled first-install demo. No new permissions. | Local draft |
 | 0.1.6 | 2026-12-22 | Fixes a bug that opened hidden background images when you double-clicked empty space. | Published on 2026-12-22 |
 | 0.1.5 | 2026-11-28 | Restores wheel zoom and Escape on affected pages, keeps links above photos clickable, loads image URLs with commas, preserves responsive image crops, and keeps page styles from blocking zoom and pan. | Published on 2026-11-29 |
 | 0.1.4 | 2026-09-22 | Performance fix: overlay event listeners now attach only while the overlay is open, so normal page scrolling keeps full browser optimization. | Draft |
@@ -135,15 +162,16 @@ On 2026-11-29, the public listing and Google's extension update feed both confir
 
 ### Known Limits
 
-- The extension runs on `http://` and `https://` pages only.
-- It does not run on `chrome://` pages, Chrome Web Store pages, extension pages, or local file URLs.
-- It has no popup, settings page, storage, service worker, or custom site list in version `0.1.6`.
+- Automatic injection is limited to `http://` and `https://` pages. It excludes protected pages such as the Chrome Web Store, browser settings, other extensions and local files. The bundled demo explicitly loads its own copy of the extension script.
+- No popup, settings page, storage or custom site list. Actual detail depends on the source image. Magnification does not create extra pixels.
 
-### Submission Steps
+### Local review
 
-1. Run `scripts/package-extension.sh`.
-2. Upload `dist/image-zoom-v0.1.6.zip` in the Chrome Developer Dashboard.
-3. Fill in the Store Listing, Privacy, and Distribution tabs using this file.
-4. Add the hosted privacy policy URL: `https://liewcf.github.io/imagezoom/privacy/`.
-5. Add the owner publisher name, contact email, support URL or email, and homepage URL.
-6. Submit for review.
+Run `scripts/package-extension.sh` to build `dist/image-zoom-v0.2.0.zip`. The manifest supplies the title and short description. The dashboard fields above are prepared for review only. Do not upload, submit or publish without approval.
+
+### Submission checklist for a future release
+
+1. Verify the extracted ZIP in Chrome and try an image-heavy web page. Confirm the demo opens only on a fresh install.
+2. Check the version and publisher on the existing store item before uploading the approved package.
+3. Apply the approved description and six graphics in the order listed above. Check the support, homepage, privacy and contact fields.
+4. Verify the distribution and publishing settings with the owner before submitting for review.

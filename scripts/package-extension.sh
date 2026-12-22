@@ -13,8 +13,11 @@ rm -f "$TEMP_ZIP"
 
 zip -q -r "$TEMP_ZIP" \
   manifest.json \
+  background.js \
   content.js \
   styles.css \
+  demo/index.html \
+  demo/monarch.webp \
   icons \
   -x "*.DS_Store" \
   -x "*/.DS_Store"

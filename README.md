@@ -1,16 +1,16 @@
 # Image Zoom
 
-Image Zoom is a small Chrome extension for zooming images on web pages.
+Double-click an unlinked image to see it up close without zooming the whole page.
 
-It has no popup, no account, no analytics, no storage, and no server. It runs as a simple Manifest V3 content script on normal `http://` and `https://` pages.
+Image Zoom is a free, open-source Chrome extension. It has no popup, account, analytics, storage or server.
 
 ![A monarch butterfly on a pink zinnia before zooming, with a close-up of its wings on the right.](site/images/monarch-zoom-social.jpg)
 
 ## What It Does
 
-- Double-click a useful image that is not inside a link to open the full-page zoom overlay.
-- Linked images keep their normal page link click.
-- In the overlay, scroll to zoom and drag to pan.
+- Double-click an unlinked image to open the full-page viewer.
+- Linked images still open their links. Hovering never opens the viewer.
+- Scroll to zoom up to 8× and drag to pan.
 - Press Escape, double-click, or click the dark background to close the overlay.
 - Image Zoom skips hidden images and images under 80px wide or 80px tall.
 
@@ -20,6 +20,8 @@ The overlay can use a larger `srcset` image on demand while keeping the crop sho
 
 [Add Image Zoom to Chrome](https://chromewebstore.google.com/detail/lkegbkodpcgmeaphnkmfcbdmdbnnaini)
 
+The store currently offers 0.1.6. The 0.2.0 preview includes a [first-use demo](demo/index.html). Open that file in Chrome from a local copy of this repository to try it without installing the preview. Double-click the butterfly, scroll, drag, then press Esc.
+
 ## Install For Local Testing
 
 1. Open `chrome://extensions`.
@@ -27,7 +29,9 @@ The overlay can use a larger `srcset` image on demand while keeping the crop sho
 3. Click Load unpacked.
 4. Choose this project folder.
 
-The extension does not run on `chrome://` pages, Chrome Web Store pages, extension pages, or local file URLs.
+On a fresh install, a small service worker opens the bundled demo once in a new tab. Updates and reloads skip it. The demo loads `content.js` directly and works offline.
+
+Chrome injects the content script on normal `http://` and `https://` pages. It does not inject on `chrome://` pages, Chrome Web Store pages, extension pages or local file URLs.
 
 ## Local Test Page
 
@@ -56,17 +60,19 @@ scripts/package-extension.sh
 This creates:
 
 ```text
-dist/image-zoom-v0.1.6.zip
+dist/image-zoom-v0.2.0.zip
 ```
 
 The ZIP contains only the extension runtime files:
 
 - `manifest.json`
+- `background.js`
 - `content.js`
 - `styles.css`
+- `demo/index.html` and `demo/monarch.webp`
 - `icons/`
 
-Use `CHROMEWEBSTORE.md` for store listing copy, permission notes, privacy disclosure, and submission steps.
+Use `CHROMEWEBSTORE.md` for store listing copy, screenshot order, privacy disclosure and the release checklist.
 
 Project page:
 
@@ -80,7 +86,7 @@ Privacy policy:
 https://liewcf.github.io/imagezoom/privacy/
 ```
 
-Store assets are in `store-assets/`.
+The new promo tile and five screenshots are in [store-assets/listing](store-assets/listing/). The [butterfly photo](https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_(20210717-FPAC-PJK-2022).jpg) is by Preston Keres, USDA.
 
 ## Privacy
 
@@ -94,17 +100,16 @@ Run these before saying behavior is fixed:
 
 ```sh
 node --check content.js
+node --check background.js
 node --test tests/content.test.js
 node --test tests/manifest.test.js
 node --test tests/public-surface.test.js
 python3 -m json.tool manifest.json
 sh -n scripts/package-extension.sh
 scripts/package-extension.sh
-unzip -t dist/image-zoom-v0.1.6.zip
+unzip -t dist/image-zoom-v0.2.0.zip
 ```
 
 ## Current Status
 
-Source version `0.1.6` fixes a bug that opened hidden background images when you double-clicked empty space. You can still zoom photos through transparent viewer controls.
-
-Before submitting, regenerate the ZIP after source changes, load the extension through `chrome://extensions`, test it on one real image-heavy website, and fill in the owner publisher/contact fields in the Chrome Developer Dashboard.
+Version `0.2.0` is a preview on GitHub. It adds a first-install demo and includes a draft store listing. Page access, permissions and the zoom controls are unchanged from `0.1.6`.

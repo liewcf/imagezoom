@@ -1,8 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "Image Zoom",
-  "version": "0.1.6",
-  "description": "Zoom images in a full-page overlay after double-clicking them.",
+  "name": "Image Zoom – Double-Click to Enlarge",
+  "short_name": "Image Zoom",
+  "version": "0.2.0",
+  "description": "Zoom unlinked photos, screenshots and diagrams up to 8× without enlarging the whole page. No hover popups or tracking.",
+  "background": {
+    "service_worker": "background.js"
+  },
   "icons": {
     "16": "icons/icon-16.png",
     "48": "icons/icon-48.png",

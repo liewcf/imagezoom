@@ -129,12 +129,32 @@ test('public copy describes double-click overlay activation', () => {
   assert.doesNotMatch(index, /After clicking that image once/);
   assert.doesNotMatch(listing, /hover wheel zoom/i);
   assert.doesNotMatch(listing, /click-first/);
-  assert.match(readme, /Double-click a useful image/);
+  assert.match(readme, /Double-click an unlinked image/);
   assert.match(index, /Double-click an unlinked image/);
-  assert.match(listing, /Double-click a useful image/);
-  assert.match(readme, /Linked images keep their normal page link click/);
-  assert.match(index, /Linked images keep their normal link click/);
-  assert.match(listing, /Linked images keep their normal page link click/);
+  assert.match(listing, /Double-click an image/);
+  assert.match(readme, /Linked images still open their links/);
+  assert.match(index, /Linked images still take you to their destination/);
+  assert.match(listing, /Linked images still take you to their destination/);
+});
+
+test('store copy matches the manifest and lists five screenshots and a promo tile', () => {
+  const listing = read('CHROMEWEBSTORE.md');
+  const { name, description } = JSON.parse(read('manifest.json'));
+  assert.equal(listing.match(/\*\*Extension Name\*\*\s+([^\n]+)/)?.[1], name);
+  assert.equal(listing.match(/\*\*Short Description\*\*\s+([^\n]+)/)?.[1], description);
+  const dir = 'store-assets/listing';
+  const graphics = fs.readdirSync(dir).filter(file => file.endsWith('.png')).sort();
+  assert.equal(graphics.length, 6);
+  for (const [index, file] of graphics.entries()) {
+    const tile = index === 5;
+    assert.ok(file.startsWith(tile ? 'promo-' : `0${index + 1}-`));
+    assert.ok(listing.includes(`${dir}/${file}`), `missing upload path for ${file}`);
+    const png = fs.readFileSync(`${dir}/${file}`);
+    assert.equal(png.toString('ascii', 1, 4), 'PNG');
+    assert.equal(png.readUInt32BE(16), tile ? 440 : 1280);
+    assert.equal(png.readUInt32BE(20), tile ? 280 : 800);
+    assert.equal(png[25], 2, 'use RGB PNGs without an alpha channel');
+  }
 });
 
 test('GitHub Pages workflow deploys only the static site artifact', () => {
