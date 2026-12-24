@@ -4,12 +4,12 @@ Last updated: 2026-12-22
 
 Image Zoom does not collect, store, sell, or share user data.
 
-The 0.2.0 preview opens a demo in a new tab on first install. The demo and its photo are included in the extension and work offline.
+On first install, Image Zoom opens a demo in a new tab. The demo and its photo are bundled with the extension and work offline. Updates do not open the demo.
 
-The extension runs locally in your browser. It looks at image elements on the web page you are viewing so it can show them in a full-page zoom overlay after double-click activation.
+Image Zoom runs in your browser. It checks the image you double-click so it can show it in a full-page viewer.
 
 The extension does not use analytics, cookies, tracking, accounts, remote code, or a server controlled by the developer.
 
-When a page provides larger image candidates through `srcset`, Image Zoom may ask the browser to load one of those existing page image URLs for the overlay. This is only used to show a sharper zoomed image. No data is sent to the extension developer. The website hosting the image may receive the normal image request.
+If a page offers a larger image through `srcset`, your browser may load it from the website for a sharper view. The site hosting the image may receive that request. If the larger image fails to load, the viewer tries the image you double-clicked. No data is sent to the extension developer.
 
-To remove the extension, uninstall it from `chrome://extensions`. This removes the extension and its local behavior.
+You can remove Image Zoom at `chrome://extensions`.

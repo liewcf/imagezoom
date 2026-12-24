@@ -51,6 +51,7 @@ test('both public pages resolve the same favicon under the project path', () => 
 
 test('homepage has social preview metadata for link sharing', () => {
   const index = read('site/index.html');
+  const { description } = JSON.parse(read('manifest.json'));
   const previewPath = 'images/monarch-zoom-social.jpg';
   const previewUrl = `https://liewcf.github.io/imagezoom/${previewPath}`;
   const previewAlt = 'A monarch butterfly on a pink zinnia before zooming, with a close-up of its wings on the right.';
@@ -59,7 +60,9 @@ test('homepage has social preview metadata for link sharing', () => {
   assert.match(index, /<meta property="og:type" content="website">/);
   assert.match(index, /<meta property="og:url" content="https:\/\/liewcf\.github\.io\/imagezoom\/">/);
   assert.match(index, /<meta property="og:title" content="Image Zoom">/);
-  assert.match(index, /<meta property="og:description" content="Image Zoom is a small Chrome extension for zooming images on web pages\.">/);
+  assert.ok(index.includes(`<meta name="description" content="${description}">`));
+  assert.ok(index.includes(`<meta property="og:description" content="${description}">`));
+  assert.ok(index.includes(`<meta name="twitter:description" content="${description}">`));
   assert.ok(index.includes(`<meta property="og:image" content="${previewUrl}">`));
   assert.match(index, /<meta property="og:image:type" content="image\/jpeg">/);
   assert.match(index, /<meta property="og:image:width" content="1200">/);
@@ -104,6 +107,33 @@ test('homepage navigation and feature sections stay simple', () => {
   assert.doesNotMatch(index, /aria-label="Main navigation"/);
   assert.match(index, /\.sections\s*{[^}]*border-top:\s*0\.1rem solid var\(--line\)/s);
   assert.doesNotMatch(index, /section\s*{[^}]*background:\s*var\(--panel\)/s);
+});
+
+test('the website and README share the same on-demand demo', () => {
+  const index = read('site/index.html');
+  const link = index.match(/href="(media\/[^"]+\.mp4)"/);
+  assert.ok(link, 'missing local demo link');
+  const video = index.match(/<video\b[^>]*>/)?.[0];
+  assert.match(video, /\bcontrols\b/);
+  assert.match(video, /preload="none"/);
+  assert.doesNotMatch(video, /\bautoplay\b/);
+  assert.ok(read('README.md').includes(`https://liewcf.github.io/imagezoom/${link[1]}`));
+  const asset = fs.readFileSync(`site/${link[1]}`);
+  assert.equal(asset.toString('ascii', 4, 8), 'ftyp');
+});
+
+test('release pages agree on the install demo and no longer advertise the preview', () => {
+  const { version } = JSON.parse(read('manifest.json'));
+  const index = read('site/index.html');
+  assert.ok(index.includes(`Image Zoom ${version}</span>`));
+  for (const file of ['README.md', 'site/index.html', 'PRIVACY.md', 'site/privacy/index.html']) {
+    assert.doesNotMatch(read(file), /0\.2\.0 preview|still offers 0\.1\.6|preview on GitHub/i, file);
+  }
+  const policy = read('PRIVACY.md').trim().split('\n\n').slice(2);
+  const paragraphs = [...read('site/privacy/index.html').matchAll(/<p>(.*?)<\/p>/g)]
+    .map(([, text]) => text.replace(/<\/?code>/g, '`'));
+  assert.deepEqual(paragraphs, policy);
+  assert.match(policy.join(' '), /demo.*offline/);
 });
 
 test('homepage links to recent changes with the current version first', () => {

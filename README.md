@@ -1,12 +1,22 @@
 # Image Zoom
 
-Double-click an unlinked image to see it up close without zooming the whole page.
+Double-click an unlinked image to read small text in a screenshot or see a photo up close. The rest of the page stays the same size.
 
-Image Zoom is a free, open-source Chrome extension. It has no popup, account, analytics, storage or server.
+Image Zoom is a free, open-source extension for desktop Chrome. No hover popups, accounts or tracking.
+
+[Add Image Zoom to Chrome](https://chromewebstore.google.com/detail/lkegbkodpcgmeaphnkmfcbdmdbnnaini) · [Watch the 15-second demo](https://liewcf.github.io/imagezoom/media/image-zoom-0.2.0.mp4)
 
 ![A monarch butterfly on a pink zinnia before zooming, with a close-up of its wings on the right.](site/images/monarch-zoom-social.jpg)
 
-## What It Does
+## What’s new in 0.2.0
+
+- On first install, a new tab opens with a butterfly photo. Double-click the butterfly to try Image Zoom. Updates and reloads skip the demo.
+- If a larger image fails to load, the viewer falls back to the image you double-clicked.
+- Page access, permissions and zoom controls are unchanged.
+
+## How it works
+
+Refresh any tabs you had open before installing.
 
 - Double-click an unlinked image to open the full-page viewer.
 - Linked images still open their links. Hovering never opens the viewer.
@@ -14,13 +24,7 @@ Image Zoom is a free, open-source Chrome extension. It has no popup, account, an
 - Press Escape, double-click, or click the dark background to close the overlay.
 - Image Zoom skips hidden images and images under 80px wide or 80px tall.
 
-The overlay can use a larger `srcset` image on demand while keeping the crop shown on the page.
-
-## Install
-
-[Add Image Zoom to Chrome](https://chromewebstore.google.com/detail/lkegbkodpcgmeaphnkmfcbdmdbnnaini)
-
-The store currently offers 0.1.6. The 0.2.0 preview includes a [first-use demo](demo/index.html). Open that file in Chrome from a local copy of this repository to try it without installing the preview. Double-click the butterfly, scroll, drag, then press Esc.
+The viewer can use a larger `srcset` image on demand while keeping the crop shown on the page.
 
 ## Install For Local Testing
 
@@ -29,7 +33,7 @@ The store currently offers 0.1.6. The 0.2.0 preview includes a [first-use demo](
 3. Click Load unpacked.
 4. Choose this project folder.
 
-On a fresh install, a small service worker opens the bundled demo once in a new tab. Updates and reloads skip it. The demo loads `content.js` directly and works offline.
+The service worker opens the [bundled demo](demo/index.html) on first install. To try it without installing the extension, open `demo/index.html` in Chrome from a local copy of the repository. The demo loads `content.js` directly and works offline.
 
 Chrome injects the content script on normal `http://` and `https://` pages. It does not inject on `chrome://` pages, Chrome Web Store pages, extension pages or local file URLs.
 
@@ -72,27 +76,17 @@ The ZIP contains only the extension runtime files:
 - `demo/index.html` and `demo/monarch.webp`
 - `icons/`
 
-Use `CHROMEWEBSTORE.md` for store listing copy, screenshot order, privacy disclosure and the release checklist.
+See [Chrome Web Store notes](CHROMEWEBSTORE.md) for the listing, screenshot order, privacy disclosure and release checklist. The [promo tile and five screenshots](store-assets/listing/) and the website video stay outside the extension ZIP.
 
-Project page:
-
-```text
-https://liewcf.github.io/imagezoom/
-```
-
-Privacy policy:
-
-```text
-https://liewcf.github.io/imagezoom/privacy/
-```
-
-The new promo tile and five screenshots are in [store-assets/listing](store-assets/listing/). The [butterfly photo](https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_(20210717-FPAC-PJK-2022).jpg) is by Preston Keres, USDA.
+The [butterfly photo](https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_(20210717-FPAC-PJK-2022).jpg) in the demo, website and video is by Preston Keres, USDA.
 
 ## Privacy
 
 Image Zoom does not collect, store, sell, or share user data.
 
 It reads image elements on the current page only so it can zoom them. If a page provides a larger image through `srcset`, the browser may load that existing image URL for the overlay. The website hosting the image may receive the normal image request. No data is sent to the extension developer.
+
+[Website](https://liewcf.github.io/imagezoom/) · [Privacy policy](https://liewcf.github.io/imagezoom/privacy/) · [Report a problem](https://github.com/liewcf/imagezoom/issues)
 
 ## Development Checks
 
@@ -109,7 +103,3 @@ sh -n scripts/package-extension.sh
 scripts/package-extension.sh
 unzip -t dist/image-zoom-v0.2.0.zip
 ```
-
-## Current Status
-
-Version `0.2.0` is a preview on GitHub. It adds a first-install demo and includes a draft store listing. If a larger image fails to load, the viewer falls back to the image you double-clicked. Page access, permissions and the zoom controls are unchanged from `0.1.6`.

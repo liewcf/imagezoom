@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Image Zoom</title>
-  <meta name="description" content="Image Zoom is a small Chrome extension for zooming images on web pages.">
+  <title>Image Zoom – Double-click to zoom in Chrome</title>
+  <meta name="description" content="Zoom unlinked photos, screenshots and diagrams up to 8× without enlarging the whole page. No hover popups or tracking.">
   <link rel="canonical" href="https://liewcf.github.io/imagezoom/">
   <link rel="icon" href="icons/icon-48.png" type="image/png" sizes="48x48">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://liewcf.github.io/imagezoom/">
   <meta property="og:title" content="Image Zoom">
-  <meta property="og:description" content="Image Zoom is a small Chrome extension for zooming images on web pages.">
+  <meta property="og:description" content="Zoom unlinked photos, screenshots and diagrams up to 8× without enlarging the whole page. No hover popups or tracking.">
   <meta property="og:image" content="https://liewcf.github.io/imagezoom/images/monarch-zoom-social.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="A monarch butterfly on a pink zinnia before zooming, with a close-up of its wings on the right.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Image Zoom">
-  <meta name="twitter:description" content="Image Zoom is a small Chrome extension for zooming images on web pages.">
+  <meta name="twitter:description" content="Zoom unlinked photos, screenshots and diagrams up to 8× without enlarging the whole page. No hover popups or tracking.">
   <meta name="twitter:image" content="https://liewcf.github.io/imagezoom/images/monarch-zoom-social.jpg">
   <meta name="twitter:image:alt" content="A monarch butterfly on a pink zinnia before zooming, with a close-up of its wings on the right.">
   <style>
@@ -53,7 +53,7 @@
       text-underline-offset: 0.18em;
     }
 
-    a:focus-visible {
+    :focus-visible {
       outline: 0.18rem solid var(--gold);
       outline-offset: 0.2rem;
     }
@@ -167,7 +167,72 @@
       background: #10563d;
     }
 
-    .requirement,
+    .watch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-block-size: 2.8rem;
+      color: var(--green);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .watch:hover {
+      text-decoration: underline;
+    }
+
+    dialog {
+      width: min(66rem, 96vw, calc(66dvh * 16 / 9));
+      padding: 0;
+      border: 0;
+      border-radius: 0.8rem;
+      background: var(--panel);
+      color: var(--ink);
+    }
+
+    dialog::backdrop {
+      background: rgb(10 18 12 / 78%);
+    }
+
+    dialog form {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.4rem 1rem;
+    }
+
+    dialog h2 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    dialog button {
+      padding: 0.6rem;
+      border: 0;
+      background: transparent;
+      color: var(--green);
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: var(--ink);
+    }
+
+    dialog details {
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+    }
+
+    dialog summary {
+      color: var(--green);
+      cursor: pointer;
+    }
+
     .privacy-note,
     #changelog p,
     .comparison figcaption {
@@ -345,12 +410,18 @@
     <div class="hero">
       <div>
         <h1>Double‑click to zoom.</h1>
-        <p class="lede">Open an unlinked image in a full-page viewer. Scroll to zoom and drag to pan.</p>
+        <p class="lede">Read the small print in a screenshot or see a photo up close. The rest of the page stays the same size.</p>
         <div class="actions">
           <a class="button" aria-describedby="chrome-requirement" href="https://chromewebstore.google.com/detail/lkegbkodpcgmeaphnkmfcbdmdbnnaini">Add to Chrome</a>
-          <span class="requirement" id="chrome-requirement">For desktop Chrome</span>
+          <a class="watch" href="media/image-zoom-0.2.0.mp4">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M10 7.5v9l7-4.5z" fill="currentColor"/>
+            </svg>
+            Watch demo (15s)
+          </a>
         </div>
-        <p class="privacy-note">No account or tracking.</p>
+        <p class="privacy-note"><span id="chrome-requirement">For desktop Chrome</span> · Free · No tracking</p>
       </div>
       <figure class="comparison">
         <div class="comparison-panels">
@@ -375,27 +446,23 @@
 
     <div class="sections">
       <section>
-        <h2>What it does</h2>
+        <h2>How to use Image Zoom</h2>
         <ul>
-          <li>Double-click an unlinked image to open a zoom overlay.</li>
-          <li>Linked images still take you to their destination.</li>
+          <li>Double-click an unlinked image to open the viewer.</li>
           <li>Scroll to zoom up to 8× and drag to pan.</li>
-          <li>Press Escape, double-click, or click the dark background to close.</li>
+          <li>Press Esc, double-click again or click the dark background to close.</li>
+          <li>Linked images still take you to their destination. Hovering never opens the viewer.</li>
         </ul>
       </section>
       <section>
-        <h2>What it avoids</h2>
-        <ul>
-          <li>No popup or settings page.</li>
-          <li>No analytics, accounts, cookies, or remote service.</li>
-          <li>No extra Chrome API permissions.</li>
-        </ul>
+        <h2>Try it after you install</h2>
+        <p>Double-click the butterfly in the tab that opens on first install. To use Image Zoom on pages you already had open, refresh those tabs.</p>
       </section>
       <section id="changelog" aria-labelledby="changelog-title">
         <h2 id="changelog-title">Changelog</h2>
         <dl>
           <dt>0.2.0 <time datetime="2026-12-22">22 Dec 2026</time></dt>
-          <dd>Preview. This version adds an offline butterfly demo on first install. The Chrome Web Store still offers 0.1.6.</dd>
+          <dd>New installs open a butterfly demo that works offline. If a larger image fails to load, you can still zoom the one on the page.</dd>
           <dt>0.1.6 <time datetime="2026-12-22">22 Dec 2026</time></dt>
           <dd>Double-clicking empty space no longer opens a hidden background image.</dd>
           <dt>0.1.5 <time datetime="2026-11-28">28 Nov 2026</time></dt>
@@ -407,8 +474,41 @@
   </main>
 
   <footer>
-    <span>Image Zoom 0.1.6 · 0.2.0 preview</span>
+    <span>Image Zoom 0.2.0</span>
     <span><a href="https://github.com/liewcf/imagezoom/issues">Support</a></span>
   </footer>
+
+  <dialog aria-labelledby="demo-title" closedby="any">
+    <form method="dialog">
+      <h2 id="demo-title">Image Zoom demo</h2>
+      <button autofocus>Close</button>
+    </form>
+    <video controls playsinline preload="none" width="1920" height="1080" aria-labelledby="demo-title" aria-describedby="demo-text"></video>
+    <details>
+      <summary>Video description</summary>
+      <p id="demo-text">A double-click opens a small timetable. Scrolling zooms in. Dragging reveals the start time of the butterfly walk, 10:30 am. Pressing Esc returns to the page. Image Zoom is free for Chrome. Music plays throughout, with no narration.</p>
+    </details>
+  </dialog>
+  <script>
+    const watch = document.querySelector('.watch');
+    const dialog = document.querySelector('dialog');
+    const video = dialog.querySelector('video');
+
+    if (typeof dialog.showModal === 'function') {
+      watch.setAttribute('aria-haspopup', 'dialog');
+      watch.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        dialog.showModal();
+        if (!video.src) video.src = watch.href;
+        // If playback is blocked, the native Play control remains available.
+        video.play().catch(() => {});
+      });
+      dialog.addEventListener('close', () => {
+        video.pause();
+        video.currentTime = 0;
+      });
+    }
+  </script>
 </body>
 </html>
